@@ -1,0 +1,33 @@
+---
+interface Props {
+  tag: string;
+  href?: string;
+}
+
+const { tag, href = `/tags/${tag}` } = Astro.props;
+---
+
+<a href={href} class="tag-badge">#{tag}</a>
+
+<style>
+  .tag-badge {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-family: var(--font-body);
+    color: var(--color-accent);
+    background: color-mix(in srgb, var(--color-accent) 8%, white);
+    border: 1px solid color-mix(in srgb, var(--color-accent) 20%, white);
+    padding: 2px 8px;
+    border-radius: 99px;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background 0.15s ease, border-color 0.15s ease;
+  }
+
+  .tag-badge:hover {
+    background: color-mix(in srgb, var(--color-accent) 15%, white);
+    border-color: var(--color-accent);
+    color: var(--color-accent-hover);
+    text-decoration: none;
+  }
+</style>
