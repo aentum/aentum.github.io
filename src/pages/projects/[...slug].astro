@@ -1,0 +1,113 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../components/layout/BaseLayout.astro';
+import TagBadge from '../../components/blog/TagBadge.astro';
+
+export async function getStaticPaths() {
+  const projects = await getCollection('projects');
+  return projects.map(project => ({
+    params: { slug: project.slug },
+    props: { project },
+  }));
+}
+
+const { project } = Astro.props;
+const { title, description, tags, github, live } = project.data;
+const { Content } = await project.render();
+---
+
+<BaseLayout title={`${title} — seungyou`} description={description}>
+  <div class="container">
+    <article class="project">
+      <header class="project-header">
+        <h1>{title}</h1>
+        <p class="project-description">{description}</p>
+
+        <div class="project-meta">
+          <div class="tag-list">
+            {tags.map(tag => <TagBadge tag={tag} />)}
+          </div>
+          <div class="project-links">
+            {github && (
+              <a href={github} target="_blank" rel="noopener" class="project-link">GitHub →</a>
+            )}
+            {live && (
+              <a href={live} target="_blank" rel="noopener" class="project-link">Live →</a>
+            )}
+          </div>
+        </div>
+      </header>
+
+      <div class="prose">
+        <Content />
+      </div>
+
+      <footer class="project-footer">
+        <a href="/projects" class="back-link">← Back to projects</a>
+      </footer>
+    </article>
+  </div>
+</BaseLayout>
+
+<style>
+  .project {
+    max-width: var(--max-width-content);
+    margin: 0 auto;
+    padding: var(--space-12) 0 var(--space-16);
+  }
+
+  .project-header {
+    margin-bottom: var(--space-8);
+    padding-bottom: var(--space-8);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .project-header h1 {
+    margin-bottom: var(--space-3);
+  }
+
+  .project-description {
+    font-size: 1.05rem;
+    color: var(--color-text-muted);
+    margin-bottom: var(--space-4);
+  }
+
+  .project-meta {
+    display: flex;
+    gap: var(--space-4);
+    align-items: center;
+    flex-wrap: wrap;
+    justify-content: space-between;
+  }
+
+  .project-links {
+    display: flex;
+    gap: var(--space-3);
+  }
+
+  .project-link {
+    font-size: 0.9rem;
+    color: var(--color-accent);
+    text-decoration: none;
+  }
+
+  .project-link:hover {
+    text-decoration: underline;
+  }
+
+  .project-footer {
+    margin-top: var(--space-12);
+    padding-top: var(--space-6);
+    border-top: 1px solid var(--color-border);
+  }
+
+  .back-link {
+    font-size: 0.9rem;
+    color: var(--color-text-muted);
+    text-decoration: none;
+  }
+
+  .back-link:hover {
+    color: var(--color-accent);
+  }
+</style>
