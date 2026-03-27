@@ -1,0 +1,105 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../components/layout/BaseLayout.astro';
+import PostCard from '../../components/blog/PostCard.astro';
+import ProjectCard from '../../components/projects/ProjectCard.astro';
+import { getAllTags } from '../../lib/tags';
+
+export async function getStaticPaths() {
+  const tags = await getAllTags();
+  return tags.map(tag => ({ params: { tag } }));
+}
+
+// tag is typed as string | undefined by Astro.params — safe to assert here
+// since getStaticPaths guarantees this route only renders for valid tags
+const { tag } = Astro.params as { tag: string };
+
+const [allPosts, allProjects] = await Promise.all([
+  getCollection('blog', ({ data }) => !data.draft && data.tags.includes(tag)),
+  getCollection('projects', ({ data }) => data.tags.includes(tag)),
+]);
+
+const sortedPosts = allPosts.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+---
+
+<BaseLayout
+  title={`#${tag} — seungyou`}
+  description={`Posts and projects tagged with #${tag}`}
+>
+  <div class="container tag-page">
+    <header class="page-header">
+      <p class="tag-label">Tag</p>
+      <h1>#{tag}</h1>
+      <p class="tag-count">
+        {sortedPosts.length + allProjects.length} item{sortedPosts.length + allProjects.length !== 1 ? 's' : ''}
+      </p>
+    </header>
+
+    {sortedPosts.length > 0 && (
+      <section class="tag-section">
+        <h2 class="tag-section-title">Posts</h2>
+        {sortedPosts.map(post => <PostCard post={post} />)}
+      </section>
+    )}
+
+    {allProjects.length > 0 && (
+      <section class="tag-section">
+        <h2 class="tag-section-title">Projects</h2>
+        <div class="projects-grid">
+          {allProjects.map(project => <ProjectCard project={project} />)}
+        </div>
+      </section>
+    )}
+  </div>
+</BaseLayout>
+
+<style>
+  .tag-page {
+    padding-top: var(--space-12);
+    padding-bottom: var(--space-16);
+  }
+
+  .page-header {
+    margin-bottom: var(--space-8);
+  }
+
+  .tag-label {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--color-text-muted);
+    margin-bottom: var(--space-1);
+  }
+
+  .page-header h1 {
+    margin-bottom: var(--space-1);
+    color: var(--color-accent);
+  }
+
+  .tag-count {
+    color: var(--color-text-muted);
+    font-size: 0.9rem;
+  }
+
+  .tag-section {
+    margin-bottom: var(--space-12);
+  }
+
+  .tag-section-title {
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--color-text-muted);
+    font-family: var(--font-body);
+    font-weight: 500;
+    margin-bottom: var(--space-4);
+    padding-bottom: var(--space-3);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: var(--space-4);
+  }
+</style>
