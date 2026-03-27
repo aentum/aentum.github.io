@@ -2,7 +2,8 @@ import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
 export default defineConfig({
-  site: 'https://<YOUR_GITHUB_USERNAME>.github.io',
+  // TODO Task 13: Replace with 'https://<yourusername>.github.io'
+  site: 'https://placeholder.github.io',
   base: '/',
   integrations: [sitemap()],
   markdown: {
