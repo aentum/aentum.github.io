@@ -1,0 +1,48 @@
+---
+import BaseLayout from '../components/layout/BaseLayout.astro';
+---
+
+<BaseLayout title="About — seungyou" description="Software developer. Who I am and what I work on.">
+  <div class="container about-page">
+    <article class="prose about-content">
+      <h1>About</h1>
+
+      <p>
+        Hi, I'm seungyou — a software developer primarily working in Python.
+        I build backend systems, CLI tools, and occasionally whatever seems interesting.
+      </p>
+
+      <p>
+        This site is a portfolio of things I've built and a log of things I've learned.
+        I write when I figure something out that I wish I'd found documented somewhere.
+      </p>
+
+      <h2>Currently</h2>
+      <p>
+        <!-- Fill this in with your current work / interests -->
+        Working on [your current focus]. Interested in [your interests].
+      </p>
+
+      <h2>Links</h2>
+      <ul>
+        <li><a href="https://github.com/yourusername" target="_blank" rel="noopener">GitHub</a></li>
+        <!-- Add more links: LinkedIn, email, etc. -->
+      </ul>
+    </article>
+  </div>
+</BaseLayout>
+
+<style>
+  .about-page {
+    padding-top: var(--space-12);
+    padding-bottom: var(--space-16);
+  }
+
+  .about-content {
+    max-width: var(--max-width-content);
+  }
+
+  .about-content h1 {
+    margin-bottom: var(--space-8);
+  }
+</style>
