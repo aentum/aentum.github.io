@@ -1,0 +1,97 @@
+---
+import TagBadge from '../blog/TagBadge.astro';
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+}
+
+const { project } = Astro.props;
+const { title, description, tags, github, live } = project.data;
+---
+
+<article class="project-card">
+  <h2 class="project-title">
+    <a href={`/projects/${project.slug}`}>{title}</a>
+  </h2>
+  <p class="project-description">{description}</p>
+
+  <div class="project-footer">
+    <div class="tag-list">
+      {tags.map(tag => <TagBadge tag={tag} />)}
+    </div>
+    <div class="project-links">
+      {github && (
+        <a href={github} target="_blank" rel="noopener" class="project-link">
+          GitHub →
+        </a>
+      )}
+      {live && (
+        <a href={live} target="_blank" rel="noopener" class="project-link">
+          Live →
+        </a>
+      )}
+    </div>
+  </div>
+</article>
+
+<style>
+  .project-card {
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    padding: var(--space-6);
+    background: var(--color-bg);
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .project-card:hover {
+    border-color: var(--color-accent);
+    box-shadow: 0 2px 12px color-mix(in srgb, var(--color-accent) 10%, transparent);
+  }
+
+  .project-title {
+    font-size: 1.25rem;
+    margin-bottom: var(--space-2);
+  }
+
+  .project-title a {
+    color: var(--color-text);
+    text-decoration: none;
+  }
+
+  .project-title a:hover {
+    color: var(--color-accent);
+  }
+
+  .project-description {
+    color: var(--color-text-muted);
+    font-size: 0.9rem;
+    line-height: 1.5;
+    margin-bottom: var(--space-4);
+  }
+
+  .project-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: var(--space-3);
+    flex-wrap: wrap;
+  }
+
+  .project-links {
+    display: flex;
+    gap: var(--space-3);
+  }
+
+  .project-link {
+    font-size: 0.85rem;
+    color: var(--color-accent);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .project-link:hover {
+    color: var(--color-accent-hover);
+    text-decoration: underline;
+  }
+</style>

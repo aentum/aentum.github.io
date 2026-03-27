@@ -1,0 +1,70 @@
+---
+import TagBadge from './TagBadge.astro';
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  post: CollectionEntry<'blog'>;
+}
+
+const { post } = Astro.props;
+const { title, description, pubDate, tags } = post.data;
+const formattedDate = new Intl.DateTimeFormat('en-US', {
+  year: 'numeric',
+  month: 'short',
+  day: 'numeric',
+}).format(pubDate);
+---
+
+<article class="post-card">
+  <div class="post-card-meta">
+    <time datetime={pubDate.toISOString()} class="post-date">{formattedDate}</time>
+  </div>
+  <h2 class="post-title">
+    <a href={`/blog/${post.slug}`}>{title}</a>
+  </h2>
+  <p class="post-description">{description}</p>
+  <div class="tag-list">
+    {tags.map(tag => <TagBadge tag={tag} />)}
+  </div>
+</article>
+
+<style>
+  .post-card {
+    padding: var(--space-6) 0;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .post-card:last-child {
+    border-bottom: none;
+  }
+
+  .post-card-meta {
+    margin-bottom: var(--space-2);
+  }
+
+  .post-date {
+    font-size: 0.85rem;
+    color: var(--color-text-muted);
+  }
+
+  .post-title {
+    font-size: 1.4rem;
+    margin-bottom: var(--space-2);
+  }
+
+  .post-title a {
+    color: var(--color-text);
+    text-decoration: none;
+  }
+
+  .post-title a:hover {
+    color: var(--color-accent);
+  }
+
+  .post-description {
+    color: var(--color-text-muted);
+    margin-bottom: var(--space-3);
+    font-size: 0.95rem;
+    line-height: 1.5;
+  }
+</style>
