@@ -1,0 +1,123 @@
+---
+interface Props {
+  name?: string;
+  tagline?: string;
+}
+
+const {
+  name = 'seungyou',
+  tagline = 'Software developer. I build things and write about what I learn.',
+} = Astro.props;
+---
+
+<section class="hero">
+  <div class="avatar" aria-hidden="true">
+    <!-- Replace src with your real avatar -->
+    <img
+      src="/avatar-placeholder.png"
+      alt={name}
+      width="72"
+      height="72"
+      class="avatar-img"
+      onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"
+    />
+    <div class="avatar-fallback" style="display:none">{name.charAt(0).toUpperCase()}</div>
+  </div>
+
+  <h1 class="hero-name">{name}</h1>
+  <p class="hero-tagline">{tagline}</p>
+
+  <div class="hero-ctas">
+    <a href="/projects" class="btn btn-primary">Projects</a>
+    <a href="/blog" class="btn btn-secondary">Blog</a>
+  </div>
+</section>
+
+<style>
+  .hero {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: var(--space-16) var(--space-6) var(--space-12);
+  }
+
+  .avatar {
+    margin-bottom: var(--space-4);
+  }
+
+  .avatar-img {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--color-border);
+  }
+
+  .avatar-fallback {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    background: var(--color-accent);
+    color: white;
+    font-size: 1.5rem;
+    font-family: var(--font-heading);
+    align-items: center;
+    justify-content: center;
+  }
+
+  .hero-name {
+    font-size: clamp(2rem, 5vw, 2.75rem);
+    margin-bottom: var(--space-3);
+    letter-spacing: -0.02em;
+  }
+
+  .hero-tagline {
+    font-size: 1.05rem;
+    color: var(--color-text-muted);
+    max-width: 36rem;
+    line-height: 1.6;
+    margin-bottom: var(--space-8);
+  }
+
+  .hero-ctas {
+    display: flex;
+    gap: var(--space-3);
+  }
+
+  .btn {
+    display: inline-block;
+    padding: 0.6rem 1.4rem;
+    border-radius: var(--radius-md);
+    font-size: 0.9rem;
+    font-family: var(--font-body);
+    font-weight: 500;
+    text-decoration: none;
+    transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  }
+
+  .btn-primary {
+    background: var(--color-accent);
+    color: white;
+    border: 1px solid var(--color-accent);
+  }
+
+  .btn-primary:hover {
+    background: var(--color-accent-hover);
+    border-color: var(--color-accent-hover);
+    color: white;
+    text-decoration: none;
+  }
+
+  .btn-secondary {
+    background: transparent;
+    color: var(--color-text);
+    border: 1px solid var(--color-border);
+  }
+
+  .btn-secondary:hover {
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+    text-decoration: none;
+  }
+</style>

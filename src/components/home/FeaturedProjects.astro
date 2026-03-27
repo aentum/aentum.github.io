@@ -1,0 +1,60 @@
+---
+import { getCollection } from 'astro:content';
+import ProjectCard from '../projects/ProjectCard.astro';
+
+const projects = await getCollection('projects', ({ data }) => data.featured);
+const sorted = projects.sort((a, b) => a.data.order - b.data.order);
+---
+
+{sorted.length > 0 && (
+  <section class="featured-projects">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Featured Projects</h2>
+        <a href="/projects" class="see-all">All projects →</a>
+      </div>
+      <div class="projects-grid">
+        {sorted.map(project => <ProjectCard project={project} />)}
+      </div>
+    </div>
+  </section>
+)}
+
+<style>
+  .featured-projects {
+    padding: var(--space-8) 0 var(--space-12);
+    border-top: 1px solid var(--color-border);
+  }
+
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: var(--space-6);
+  }
+
+  .section-title {
+    font-size: 1.1rem;
+    font-weight: 400;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+    font-family: var(--font-body);
+  }
+
+  .see-all {
+    font-size: 0.85rem;
+    color: var(--color-accent);
+    text-decoration: none;
+  }
+
+  .see-all:hover {
+    text-decoration: underline;
+  }
+
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: var(--space-4);
+  }
+</style>

@@ -1,0 +1,54 @@
+---
+import { getCollection } from 'astro:content';
+import PostCard from '../blog/PostCard.astro';
+
+const posts = await getCollection('blog', ({ data }) => !data.draft);
+const recent = posts
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+  .slice(0, 3);
+---
+
+{recent.length > 0 && (
+  <section class="recent-posts">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Recent Writing</h2>
+        <a href="/blog" class="see-all">All posts →</a>
+      </div>
+      {recent.map(post => <PostCard post={post} />)}
+    </div>
+  </section>
+)}
+
+<style>
+  .recent-posts {
+    padding: var(--space-8) 0 var(--space-16);
+    border-top: 1px solid var(--color-border);
+  }
+
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: var(--space-4);
+  }
+
+  .section-title {
+    font-size: 1.1rem;
+    font-weight: 400;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+    font-family: var(--font-body);
+  }
+
+  .see-all {
+    font-size: 0.85rem;
+    color: var(--color-accent);
+    text-decoration: none;
+  }
+
+  .see-all:hover {
+    text-decoration: underline;
+  }
+</style>

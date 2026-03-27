@@ -1,7 +1,15 @@
 ---
 import BaseLayout from '../components/layout/BaseLayout.astro';
+import Hero from '../components/home/Hero.astro';
+import FeaturedProjects from '../components/home/FeaturedProjects.astro';
+import RecentPosts from '../components/home/RecentPosts.astro';
 ---
 
-<BaseLayout title="seungyou">
-  <p>Hello world</p>
+<BaseLayout
+  title="seungyou — Software Developer"
+  description="Software developer writing about what I build and learn."
+>
+  <Hero />
+  <FeaturedProjects />
+  <RecentPosts />
 </BaseLayout>
