@@ -1,0 +1,58 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../components/layout/BaseLayout.astro';
+import PostCard from '../../components/blog/PostCard.astro';
+import TagBadge from '../../components/blog/TagBadge.astro';
+import { getAllTags } from '../../lib/tags';
+
+const posts = await getCollection('blog', ({ data }) => !data.draft);
+const sorted = posts.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+const allTags = await getAllTags();
+---
+
+<BaseLayout title="Blog — seungyou" description="Writing about software development, things I've built, and things I've learned.">
+  <div class="container blog-page">
+    <header class="page-header">
+      <h1>Blog</h1>
+      <p class="page-subtitle">Writing about things I've built, debugged, and learned.</p>
+    </header>
+
+    {allTags.length > 0 && (
+      <div class="tag-filter" role="navigation" aria-label="Filter by tag">
+        <div class="tag-list">
+          {allTags.map(tag => <TagBadge tag={tag} />)}
+        </div>
+      </div>
+    )}
+
+    <div class="posts-list">
+      {sorted.map(post => <PostCard post={post} />)}
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .blog-page {
+    padding-top: var(--space-12);
+    padding-bottom: var(--space-16);
+  }
+
+  .page-header {
+    margin-bottom: var(--space-8);
+  }
+
+  .page-header h1 {
+    margin-bottom: var(--space-2);
+  }
+
+  .page-subtitle {
+    color: var(--color-text-muted);
+    font-size: 1rem;
+  }
+
+  .tag-filter {
+    margin-bottom: var(--space-8);
+    padding-bottom: var(--space-6);
+    border-bottom: 1px solid var(--color-border);
+  }
+</style>
