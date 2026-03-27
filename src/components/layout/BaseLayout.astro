@@ -1,6 +1,7 @@
 ---
 import Nav from './Nav.astro';
 import Footer from './Footer.astro';
+import SearchModal from '../search/SearchModal.astro';
 import '../../styles/global.css';
 
 interface Props {
@@ -52,6 +53,6 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
       <slot />
     </main>
     <Footer />
-    <!-- SearchModal is added here in Task 12 -->
+    <SearchModal />
   </body>
 </html>

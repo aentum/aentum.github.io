@@ -1,0 +1,134 @@
+---
+// Pagefind UI is loaded lazily on first modal open — no bundle cost on page load.
+---
+
+<div id="search-modal" class="search-modal" role="dialog" aria-modal="true" aria-label="Search" hidden>
+  <div class="search-modal-backdrop" id="search-backdrop"></div>
+  <div class="search-modal-content">
+    <div id="pagefind-search-container"></div>
+  </div>
+</div>
+
+<script>
+  let pagefindLoaded = false;
+
+  async function loadPagefind() {
+    if (pagefindLoaded) return;
+    pagefindLoaded = true;
+
+    // Load Pagefind UI CSS
+    const link = document.createElement('link');
+    link.rel = 'stylesheet';
+    link.href = '/pagefind/pagefind-ui.css';
+    document.head.appendChild(link);
+
+    // Load Pagefind UI JS
+    const script = document.createElement('script');
+    script.src = '/pagefind/pagefind-ui.js';
+    script.onload = () => {
+      // @ts-ignore
+      new PagefindUI({
+        element: '#pagefind-search-container',
+        showSubResults: true,
+        resetStyles: false,
+      });
+      // Focus the input
+      setTimeout(() => {
+        const input = document.querySelector('#pagefind-search-container input') as HTMLInputElement;
+        input?.focus();
+      }, 50);
+    };
+    document.head.appendChild(script);
+  }
+
+  function openModal() {
+    const modal = document.getElementById('search-modal')!;
+    modal.removeAttribute('hidden');
+    document.body.style.overflow = 'hidden';
+    loadPagefind();
+  }
+
+  function closeModal() {
+    const modal = document.getElementById('search-modal')!;
+    modal.setAttribute('hidden', '');
+    document.body.style.overflow = '';
+  }
+
+  // Trigger button in Nav
+  document.getElementById('search-trigger')?.addEventListener('click', openModal);
+
+  // Close on backdrop click
+  document.getElementById('search-backdrop')?.addEventListener('click', closeModal);
+
+  // Close on Escape
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeModal();
+    if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
+      e.preventDefault();
+      openModal();
+    }
+  });
+</script>
+
+<style>
+  .search-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding-top: 10vh;
+  }
+
+  .search-modal[hidden] {
+    display: none;
+  }
+
+  .search-modal-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.4);
+  }
+
+  .search-modal-content {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 560px;
+    background: var(--color-bg);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    box-shadow: 0 8px 40px rgba(0, 0, 0, 0.15);
+    padding: var(--space-4);
+    max-height: 70vh;
+    overflow-y: auto;
+  }
+
+  /* Override Pagefind default styles to match our design */
+  :global(.pagefind-ui__search-input) {
+    font-family: var(--font-body) !important;
+    border-color: var(--color-border) !important;
+    border-radius: var(--radius-md) !important;
+  }
+
+  :global(.pagefind-ui__search-input:focus) {
+    border-color: var(--color-accent) !important;
+    outline: none !important;
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--color-accent) 20%, transparent) !important;
+  }
+
+  :global(.pagefind-ui__result-title) {
+    color: var(--color-accent) !important;
+    font-family: var(--font-heading) !important;
+  }
+
+  @media (max-width: 600px) {
+    .search-modal {
+      padding-top: 5vh;
+    }
+    .search-modal-content {
+      margin: 0 var(--space-3);
+    }
+  }
+</style>
